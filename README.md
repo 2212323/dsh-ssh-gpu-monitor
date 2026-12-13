@@ -1,13 +1,12 @@
 # DSH SSH GPU monitor
 
-A DSH plugin that adds a live GPU monitoring tab to [dsh-better-sidebar](https://www.npmjs.com/package/dsh-better-sidebar).
+A native DSH right sidebar tab for GPU monitoring. Better Sidebar is not required.
 
 It shows GPU utilization, memory, temperature, power, clocks, per-GPU mini trends, process ownership, GPU assignment, runtime, host load, and disk usage. Data refreshes every five seconds.
 
 ## Requirements
 
-- DSH 0.2.2-rc.1 or newer
-- `dsh-better-sidebar` 0.30.x
+- DSH `^0.3.0-rc.1` (use plugin 1.0.6 with Better Sidebar on older DSH versions)
 - Python 3.9+ on the DSH host
 - `paramiko` (`python -m pip install paramiko`)
 - An SSH server with `nvidia-smi`, `ps`, `uptime`, `free`, and `df`
