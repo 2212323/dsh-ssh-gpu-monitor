@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2
+
+- Allow DSH `^0.4.0-rc.1` alongside `^0.3.0-rc.1`. No runtime changes.
+- Add offline sidebar and HTTP route registration tests (`npm test` from the repository).
+
 ## 1.1.1
 
 - Add a bilingual quick start, credential handling notes and a simulated sidebar demo.

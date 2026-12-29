@@ -14,6 +14,8 @@ Check GPU memory, utilization trends and running processes without leaving your 
 
 *插件组件离线渲染，使用模拟数据并加速播放。非真实服务器录屏。 / Accelerated offline component preview with synthetic data. [静态图 / Still image](https://raw.githubusercontent.com/2212323/dsh-ssh-gpu-monitor/main/media/sidebar.png)*
 
+从 `1.1.2` 起支持 DSH `0.4.0-rc.1`，同时保留 `0.3` 系列支持。升级可能替换插件目录，请先确认能重新填写 SSH 连接信息。
+
 ## 怎么看面板
 
 - **选卡前**：对比已用与总显存，再看最近 30 次利用率采样。瞬时利用率低不代表显卡无人使用。
@@ -22,7 +24,7 @@ Check GPU memory, utilization trends and running processes without leaving your 
 
 ## 快速开始
 
-适用版本：DSH `^0.3.0-rc.1`、Node.js 20+。旧版 Better Sidebar 用户请参考 [1.0.6](https://github.com/2212323/dsh-ssh-gpu-monitor/releases/tag/v1.0.6)。远端 Linux 需要 `nvidia-smi`、`ps`、`uptime`、`free` 和 `df`。
+适用版本：DSH `^0.3.0-rc.1 || ^0.4.0-rc.1`、Node.js 20+。旧版 Better Sidebar 用户请参考 [1.0.6](https://github.com/2212323/dsh-ssh-gpu-monitor/releases/tag/v1.0.6)。远端 Linux 需要 `nvidia-smi`、`ps`、`uptime`、`free` 和 `df`。
 
 > **连接前请注意**：表单密码以明文写入本机插件目录的 `.ssh-gpu-monitor.json`，并通过子进程参数传递。连接器会自动接受未知主机密钥。请只在受信任的个人环境使用低权限专用账号，不要使用生产密码或公开配置、原始日志和真实进程截图。
 
@@ -41,7 +43,7 @@ dsh plugin --profile desktop add dsh-ssh-gpu-monitor
 
 **SSH GPU Monitor** is a community plugin for the native right sidebar in DeepSeek Harness. Compare per-card VRAM, the last 30 utilization samples, temperature, power and clocks. Match a process to its GPU, owner, PID, elapsed time and memory use. Host load and disk usage provide context. Low utilization alone does not mean a GPU is free.
 
-**Requirements:** DSH `^0.3.0-rc.1`, Node.js 20+, Python 3.9+ and Paramiko on the DSH host. The remote Linux host needs `nvidia-smi`, `ps`, `uptime`, `free` and `df`. No Better Sidebar dependency.
+**Requirements:** DSH `^0.3.0-rc.1 || ^0.4.0-rc.1`, Node.js 20+, Python 3.9+ and Paramiko on the DSH host. The remote Linux host needs `nvidia-smi`, `ps`, `uptime`, `free` and `df`. No Better Sidebar dependency. Upgrading may replace the plugin directory; be ready to re-enter your SSH settings.
 
 > **Before connecting:** The form stores the password in plaintext in `.ssh-gpu-monitor.json` in the plugin directory and passes it as a process argument. The connector accepts unknown SSH host keys. Use a dedicated low-privilege account in a trusted environment. Keep credentials, logs and unredacted screenshots private.
 
